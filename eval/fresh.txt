@@ -1,0 +1,80 @@
+### F01 | sender=kela | type=info_request | key_date=2027-01-19 | amount= | actions=send_documents | outcome=
+Kela
+5.1.2027
+
+Hakemuksestasi puuttuu tietoja. Odotamme sinulta seuraavia liitteitä: verotustodistus ja vuokrasopimus. Liitteiden tulee olla Kelassa 19.1.2027 mennessä.
+### F02 | sender=migri | type=info_request | key_date=2027-01-28 | amount= | actions=attend | outcome=
+Maahanmuuttovirasto
+7.1.2027
+
+Varaa aika palvelupisteeseemme ja käy tunnistautumassa viimeistään 28.1.2027. Ota passi mukaan. Hakemuksesi ei etene ennen kuin olet käynyt tunnistautumassa.
+### F03 | sender=health | type=appointment | key_date=2027-02-09 | amount= | actions=attend | outcome=
+Länsi-Uudenmaan hyvinvointialue
+Suun terveydenhuolto
+11.1.2027
+
+Hammastarkastuksesi on ti 9.2.2027 kello 8.45 Matinkylän hammashoitolassa. Siirrä tai peru aikasi tarvittaessa verkkopalvelussa.
+### F04 | sender=company | type=invoice | key_date=2027-01-27 | amount=1249.00 | actions=pay | outcome=
+Esimerkki Vakuutus Oy
+13.1.2027
+
+Lasku
+
+Summa: 1 249,00 EUR
+Maksettava viimeistään: 27.1.2027
+Saaja: Esimerkki Vakuutus Oy
+### F05 | sender=migri | type=decision | key_date=2027-02-22 | amount= | actions=appeal_optional | outcome=negative
+Maahanmuuttovirasto
+Päätös 15.1.2027
+
+Emme myönnä sinulle oleskelulupaa. Jos olet eri mieltä, voit valittaa hallinto-oikeuteen. Valituksen on saavuttava tuomioistuimeen 30 päivän kuluessa siitä, kun päätös on annettu sinulle tiedoksi.
+### F06 | sender=employment | type=info_request | key_date=2027-01-22 | amount= | actions=send_documents | outcome=
+Espoon työllisyysalue
+15.1.2027
+
+Täytä työnhakijan kysely verkkopalvelussa viikon kuluessa tämän kirjeen päiväyksestä. Kysely on pakollinen.
+### F07 | sender=dvv | type=info_request | key_date=2027-02-12 | amount= | actions=send_documents | outcome=
+Digi- ja väestötietovirasto
+15.1.2027
+
+Avioliittotietosi puuttuvat järjestelmästä. Toimita meille alkuperäinen vihkitodistus ja sen laillistettu käännös. Määräaika on 12.2.2027.
+### F08 | sender=city | type=decision | key_date=2027-02-08 | amount=310.00 | actions=appeal_optional | outcome=positive
+Espoon kaupunki
+Varhaiskasvatuksen asiakasmaksu
+18.1.2027
+
+Lapsesi varhaiskasvatusmaksu on 310,00 euroa kuukaudessa. Voit pyytää päätökseen oikaisua. Oikaisupyyntö tulee tehdä 14 päivän sisällä päätöksen tiedoksisaannista.
+### F09 | sender=landlord | type=notice | key_date=2027-02-28 | amount= | actions=move_out | outcome=
+Esimerkki Kodit Oy
+Vuokranantaja
+29.1.2027
+
+Irtisanomme vuokrasopimuksesi. Sopimus päättyy 28.2.2027, ja asunnon on oltava tyhjä ja siivottu samana päivänä.
+### F10 | sender=vero | type=info_request | key_date=2027-01-31 | amount= | actions=send_documents | outcome=
+Verohallinto
+11.1.2027
+
+Tarvitsemme sinulta selvityksen matkakuluista. Vastaa OmaVerossa tammikuun loppuun mennessä.
+### F11 | sender=company | type=reminder | key_date= | amount=75.20 | actions=pay | outcome=
+Esimerkki Perintä Oy
+12.1.2027
+
+Toinen muistutus
+
+Saatavaa 75,20 euroa ei ole maksettu. Suorita maksu heti.
+### F12 | sender=kela | type=decision | key_date= | amount= | actions= | outcome=positive
+Kela
+Päätös
+13.1.2027
+
+Sinulla on oikeus Suomen sosiaaliturvaan 1.1.2027 alkaen. Kela-kortti lähetetään sinulle postissa. Voit tarkistaa oikeutesi OmaKelasta.
+### F13 | sender=health | type=notice | key_date= | amount= | actions= | outcome=
+Helsingin yliopistollinen sairaala
+14.1.2027
+
+Tutkimustuloksesi ovat valmiit. Tuloksissa ei ollut poikkeavaa. Jatkokäyntejä ei tarvita.
+### F14 | sender=migri | type=notice | key_date= | amount= | actions= | outcome=
+Maahanmuuttovirasto
+18.1.2027
+
+Olemme vastaanottaneet hakemuksesi 15.1.2027. Käsittelemme hakemukset saapumisjärjestyksessä. Saat päätöksen viimeistään 18.4.2027.

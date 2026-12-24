@@ -10,7 +10,7 @@ MONTHS = {
     "heinäkuu": 7, "elokuu": 8, "syyskuu": 9, "lokakuu": 10, "marraskuu": 11, "joulukuu": 12,
 }
 _NUMERIC = re.compile(r"(?<![\d.])(\d{1,2})\.(\d{1,2})\.(\d{4})(?!\d)")
-_WORDED = re.compile(r"(?<!\d)(\d{1,2})\.\s*(" + "|".join(MONTHS) + r")(?:ta|n|ssa)?\s+(\d{4})", re.I)
+_WORDED = re.compile(r"(?<!\d)(\d{1,2})\.\s*(?:päivänä\s+|päivään\s+)?(" + "|".join(MONTHS) + r")(?:ta|n|ssa)?\s+(\d{4})", re.I)
 
 RULES = {
     "service": {
@@ -31,15 +31,30 @@ RULES = {
 }
 
 
+_NO_YEAR = re.compile(r"(?<![\d.])(\d{1,2})\.(\d{1,2})\.(?!\d)")
+
+
 @dataclass
 class FoundDate:
     value: date
     start: int
     end: int
+    year_guessed: bool = False
 
 
-def find_dates(text: str) -> list[FoundDate]:
+def find_dates(text: str, near: date | None = None) -> list[FoundDate]:
+    """All dates in the text. `near` (the letter date) lets "20.1." become the next 20 January after it."""
     out = []
+    if near:
+        for m in _NO_YEAR.finditer(text):
+            for year in (near.year, near.year + 1):
+                try:
+                    d = date(year, int(m[2]), int(m[1]))
+                except ValueError:
+                    break
+                if d >= near:
+                    out.append(FoundDate(d, m.start(), m.end(), True))
+                    break
     for m in _NUMERIC.finditer(text):
         try:
             out.append(FoundDate(date(int(m[3]), int(m[2]), int(m[1])), m.start(), m.end()))

@@ -31,6 +31,7 @@ def predict(text: str) -> dict:
         "amount": r.amount.value if r.amount else "",
         "actions": ",".join(sorted(a.kind for a in r.actions)),
         "outcome": r.outcome.value if r.outcome else "",
+        "flagged": bool(r.unread_dates or r.warnings or (r.key_date and r.key_date.value is None)),
     }
 
 
@@ -43,7 +44,7 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
 def score(name: str, verbose: bool = False) -> dict:
     items = load(name)
     right = dict.fromkeys(FIELDS, 0)
-    wrong_dates = missed = perfect = 0
+    wrong_dates = missed = silent = perfect = 0
     for it in items:
         g, p = it["gold"], predict(it["text"])
         ok = {f: g[f] == p[f] for f in FIELDS}
@@ -52,20 +53,22 @@ def score(name: str, verbose: bool = False) -> dict:
         perfect += all(ok.values())
         if not ok["key_date"]:
             missed += p["key_date"] == ""
+            silent += p["key_date"] == "" and not p["flagged"]
             wrong_dates += p["key_date"] != ""  # the dangerous kind: a confident wrong date
         if verbose:
             for f in FIELDS:
                 if not ok[f]:
                     print(f"  {g['id']} {f}: expected {g[f]!r}, got {p[f]!r}")
-    return {"n": len(items), "right": right, "perfect": perfect, "wrong_dates": wrong_dates, "missed_dates": missed}
+    return {"n": len(items), "right": right, "perfect": perfect, "wrong_dates": wrong_dates, "missed_dates": missed, "silent": silent}
 
 
 if __name__ == "__main__":
-    names = [a for a in sys.argv[1:] if not a.startswith("-")] or ["dev", "heldout"]
+    names = [a for a in sys.argv[1:] if not a.startswith("-")] or ["dev", "heldout", "stress", "fresh"]
     for name in names:
         s = score(name, "-v" in sys.argv)
         print(f"\n{name}: {s['n']} letters, {s['perfect']} fully right")
         for f, k in s["right"].items():
             lo, hi = wilson(k, s["n"])
             print(f"  {f:<9} {k}/{s['n']}  {k / s['n']:.0%}  (95% CI {lo:.0%} to {hi:.0%})")
-        print(f"  confident but wrong dates: {s['wrong_dates']}, missed dates: {s['missed_dates']}")
+        print(f"  confident but wrong dates: {s['wrong_dates']}, missed dates: {s['missed_dates']} "
+              f"(of those, not flagged to the reader: {s['silent']})")

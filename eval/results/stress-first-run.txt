@@ -1,0 +1,32 @@
+  S01 type: expected 'info_request', got 'notice'
+  S01 key_date: expected '2027-01-21', got ''
+  S01 actions: expected 'send_documents', got ''
+  S02 type: expected 'invoice', got 'notice'
+  S02 key_date: expected '2027-01-25', got ''
+  S02 actions: expected 'pay', got ''
+  S03 type: expected 'info_request', got 'invoice'
+  S04 type: expected 'info_request', got 'notice'
+  S04 key_date: expected '2027-01-29', got ''
+  S04 actions: expected 'send_documents', got ''
+  S05 type: expected 'decision', got 'notice'
+  S05 key_date: expected '2027-02-18', got ''
+  S05 outcome: expected 'negative', got ''
+  S06 key_date: expected '2027-01-20', got ''
+  S07 key_date: expected '2027-01-18', got '2026-12-01'
+  S08 key_date: expected '', got '2027-01-12'
+  S09 type: expected 'appointment', got 'notice'
+  S09 key_date: expected '2027-01-19', got ''
+  S09 actions: expected 'attend', got ''
+  S10 key_date: expected '2027-02-01', got ''
+  S11 outcome: expected 'partial', got 'negative'
+  S12 type: expected 'info_request', got 'notice'
+  S12 actions: expected 'send_documents', got ''
+
+stress: 12 letters, 0 fully right
+  sender    12/12  100%  (95% CI 76% to 100%)
+  type      5/12  42%  (95% CI 19% to 68%)
+  key_date  3/12  25%  (95% CI 9% to 53%)
+  amount    12/12  100%  (95% CI 76% to 100%)
+  actions   7/12  58%  (95% CI 32% to 81%)
+  outcome   10/12  83%  (95% CI 55% to 95%)
+  confident but wrong dates: 2, missed dates: 7
