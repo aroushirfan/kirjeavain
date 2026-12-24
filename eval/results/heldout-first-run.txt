@@ -1,0 +1,11 @@
+  H03 type: expected 'info_request', got 'appointment'
+  H03 actions: expected 'send_documents', got 'attend,send_documents'
+
+heldout: 21 letters, 20 fully right
+  sender    21/21  100%  (95% CI 85% to 100%)
+  type      20/21  95%  (95% CI 77% to 99%)
+  key_date  21/21  100%  (95% CI 85% to 100%)
+  amount    21/21  100%  (95% CI 85% to 100%)
+  actions   20/21  95%  (95% CI 77% to 99%)
+  outcome   21/21  100%  (95% CI 85% to 100%)
+  confident but wrong dates: 0, missed dates: 0

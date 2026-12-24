@@ -1,0 +1,70 @@
+### S01 | sender=kela | type=info_request | key_date=2027-01-21 | amount= | actions=send_documents | outcome=
+Kela
+4.1.2027
+
+Palauta oheinen lomake täytettynä ja allekirjoitettuna ennen 22.1.2027. Lomakkeen voi palauttaa myös OmaKelassa.
+### S02 | sender=vero | type=invoice | key_date=2027-01-25 | amount=88.10 | actions=pay | outcome=
+Verohallinto
+5.1.2027
+
+Maksukehotus
+
+Sinulla on maksamatonta veroa 88,10 euroa. Maksuaikaa on 25.1.2027 saakka.
+### S03 | sender=migri | type=info_request | key_date=2027-01-15 | amount=52.00 | actions=pay,send_documents | outcome=
+Maahanmuuttovirasto
+4.1.2027
+
+Maksa käsittelymaksu 52,00 euroa viimeistään 15.1.2027. Toimita lisäksi tutkintotodistuksesi viimeistään 10.2.2027.
+### S04 | sender=city | type=info_request | key_date=2027-01-29 | amount= | actions=send_documents | outcome=
+Espoon kaupunki
+11.1.2027
+
+Pyydämme vastaustasi viimeistään perjantaina 29. päivänä tammikuuta 2027. Voit lähettää vastauksen sähköpostilla.
+### S05 | sender=migri | type=decision | key_date=2027-02-18 | amount= | actions=appeal_optional | outcome=negative
+Maahanmuuttovirasto
+12.1.2027
+
+Oleskelulupaa ei ole myönnetty. Valitusaikaa on kolmekymmentä (30) päivää päätöksen tiedoksisaannista.
+### S06 | sender=kela | type=info_request | key_date=2027-01-20 | amount= | actions=send_documents | outcome=
+Kela
+7.1.2027
+
+Lähetä vuokrasopimus viimeistään 20.1. Voit lähettää sen OmaKelassa.
+### S07 | sender=company | type=reminder | key_date=2027-01-18 | amount=61.50 | actions=pay | outcome=
+Esimerkki Netti Oy
+Maksumuistutus
+8.1.2027
+
+Alkuperäinen eräpäivä 1.12.2026
+Uusi eräpäivä 18.1.2027
+Avoin summa 61,50 €
+### S08 | sender=kela | type=notice | key_date= | amount= | actions= | outcome=
+Kela
+8.1.2027
+
+Pyysimme sinua toimittamaan palkkalaskelman viimeistään 12.1.2027. Saimme tiedot työnantajalta, joten sinun ei enää tarvitse lähettää palkkalaskelmaa.
+### S09 | sender=health | type=appointment | key_date=2027-01-19 | amount= | actions=attend | outcome=
+HUS
+Silmätautien poliklinikka
+4.1.2027
+
+Varattu aikasi 12.1.2027 klo 10.00 on peruttu. Uusi aikasi on 19.1.2027 klo 10.30. Pahoittelemme muutosta.
+### S10 | sender=migri | type=info_request | key_date=2027-02-01 | amount= | actions=send_documents | outcome=
+Maahanmuuttovirasto
+11.1.2027
+
+Hakemuksesi käsittely on kesken. Toimita työsopimuksesi ja
+viimeisin palkkalaskelmasi Enter Finland -palvelussa viimeistään
+1.2.2027. Asia voidaan ratkaista, vaikka et toimita
+asiakirjoja.
+### S11 | sender=kela | type=decision | key_date=2027-02-18 | amount= | actions=appeal_optional | outcome=partial
+Kela
+Päätös
+12.1.2027
+
+Hakemuksesi on hyväksytty osittain. Asumistukea ei myönnetä joulukuulta 2026. Voit valittaa päätöksestä 37 päivän kuluessa sen postituspäivästä.
+### S12 | sender=employment | type=info_request | key_date=2027-01-22 | amount= | actions=send_documents | outcome=
+Helsingin työllisyyspalvelut
+8.1.2027
+
+Et ollut tavattavissa sovittuna aikana 7.1.2027 klo 9.00. Anna selvitys poissaolostasi 14 päivän kuluessa tämän kirjeen päiväyksestä. Selvityksen antamatta jättäminen voi vaikuttaa työttömyysetuuteesi.
