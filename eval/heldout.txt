@@ -1,0 +1,145 @@
+### H01 | sender=kela | type=info_request | key_date=2027-01-18 | amount= | actions=send_documents | outcome=
+Kela
+Helsinki 4.1.2027
+
+Lisäselvityspyyntö
+
+Olemme saaneet asumistukihakemuksesi. Tarvitsemme hakemuksen käsittelyä varten vuokrasopimuksen ja viimeisimmän palkkalaskelman. Toimita ne Kelaan 18. tammikuuta 2027 mennessä. Voit lisätä liitteet OmaKelassa tai lähettää ne postitse. Jos emme saa liitteitä, ratkaisemme asian niiden tietojen perusteella, jotka meillä on.
+### H02 | sender=kela | type=decision | key_date=2027-02-11 | amount= | actions=appeal_optional | outcome=negative
+Kela
+Päätös
+5.1.2027
+
+Kela ei ole myöntänyt sinulle opintotukea ajalle 1.1.2027-31.5.2027. Perustelu: opintosi ovat päättyneet 31.12.2026. Jos olet tyytymätön päätökseen, voit hakea siihen muutosta. Valituksen on oltava perillä 37 päivän kuluessa siitä päivästä, jona päätös on postitettu.
+### H03 | sender=migri | type=info_request | key_date=2027-02-02 | amount= | actions=send_documents | outcome=
+Maahanmuuttovirasto
+12.1.2027
+
+Täydennyspyyntö
+
+Hakemuksesi on vireillä Maahanmuuttovirastossa. Hakemuksestasi puuttuu selvitys toimeentulosta. Sinulla on aikaa täydentää hakemustasi 21 päivää tämän kirjeen päiväyksestä. Lähetä pankin tiliote ja työsopimus Enter Finland -palvelussa. Jos et täydennä hakemusta määräajassa, asia voidaan ratkaista puutteellisin tiedoin.
+### H04 | sender=migri | type=decision | key_date=2027-02-17 | amount= | actions=appeal_optional | outcome=negative
+Maahanmuuttovirasto
+Päätös 11.1.2027
+
+Maahanmuuttovirasto on hylännyt oleskelulupahakemuksesi. Päätöksen perustelut ovat liitteenä. Päätökseen saa hakea muutosta valittamalla hallinto-oikeuteen 30 päivän kuluessa päätöksen tiedoksisaannista. Valitusosoitus on päätöksen liitteenä.
+### H05 | sender=migri | type=decision | key_date= | amount= | actions= | outcome=positive
+Maahanmuuttovirasto
+Päätös 14.1.2027
+
+Sinulle on myönnetty määräaikainen oleskelulupa. Lupa on voimassa 1.2.2027-31.1.2029. Oleskelulupakortti toimitetaan sinulle noin kahden viikon kuluttua. Sinulla on oikeus tehdä työtä luvan voimassaoloaikana.
+### H06 | sender=vero | type=invoice | key_date=2027-02-01 | amount=245.60 | actions=pay | outcome=
+Verohallinto
+7.1.2027
+
+Jäännösvero
+
+Verotuksesi on valmistunut. Sinulle on määrätty jäännösveroa 245,60 euroa. Vero on maksettava viimeistään 1.2.2027. Käytä maksaessasi viitenumeroa 1234 56789. Myöhässä maksetulle verolle lasketaan viivästyskorkoa.
+### H07 | sender=health | type=appointment | key_date=2027-02-03 | amount= | actions=attend | outcome=
+HUS
+Ihotautien poliklinikka
+8.1.2027
+
+Kutsu tutkimukseen
+
+Sinulle on varattu aika lääkärin vastaanotolle keskiviikkona 3.2.2027 klo 9.15. Ilmoittaudu aulan automaatilla. Ota mukaan henkilötodistus ja lääkelista. Jos et pääse tulemaan, peru aika viimeistään edellisenä arkipäivänä. Peruuttamattomasta ajasta perimme maksun.
+### H08 | sender=health | type=invoice | key_date=2027-01-29 | amount=46.00 | actions=pay | outcome=
+Länsi-Uudenmaan hyvinvointialue
+Lasku
+Laskun päivä 15.1.2027
+Eräpäivä 29.1.2027
+Viitenumero 9988 77665
+
+Poliklinikkamaksu 10.12.2026
+Yhteensä 46,00 €
+
+Huomautukset laskusta on tehtävä kirjallisesti.
+### H09 | sender=company | type=reminder | key_date=2027-01-18 | amount=89.90 | actions=pay | outcome=
+Esimerkki Puhelin Oy
+11.1.2027
+
+Maksumuistutus
+
+Emme ole vastaanottaneet suoritustasi laskusta, joka erääntyi 15.12.2026. Avoin summa on 89,90 €. Pyydämme sinua maksamaan laskun 7 päivän kuluessa tämän muistutuksen päiväyksestä. Jos olet jo maksanut laskun, tämä muistutus on aiheeton. Maksamaton lasku siirtyy perintään.
+### H10 | sender=employment | type=appointment | key_date=2027-01-20 | amount= | actions=attend | outcome=
+Espoon työllisyysalue
+Työvoimapalvelut
+7.1.2027
+
+Hei,
+
+työnhakusi on alkanut. Alkuhaastattelu järjestetään puhelimitse 20. tammikuuta 2027 klo 10-11. Asiantuntija soittaa sinulle. Jos et vastaa puheluun etkä ilmoita esteestä, se voi vaikuttaa työttömyysetuuteesi.
+### H11 | sender=city | type=decision | key_date=2027-02-03 | amount= | actions=appeal_optional | outcome=negative
+Espoon kaupunki
+Viranhaltijapäätös
+13.1.2027
+
+Hakemustasi harrastusavustuksesta ei hyväksytä, koska määrärahat on käytetty. Päätökseen tyytymätön voi tehdä kirjallisen oikaisuvaatimuksen. Oikaisuvaatimus on tehtävä 14 päivän kuluessa päätöksen tiedoksisaannista. Päätös on lähetetty kirjeellä.
+### H12 | sender=city | type=decision | key_date= | amount= | actions=appeal_optional | outcome=negative
+Vantaan kaupunki
+Päätös pysäköintitunnuksesta
+
+Hakemus on hylätty. Hakija ei asu tunnuksen alueella. Valitusaika on 30 päivää päätöksen tiedoksisaannista. Valitus tehdään Helsingin hallinto-oikeudelle.
+### H13 | sender=dvv | type=notice | key_date= | amount= | actions= | outcome=
+Digi- ja väestötietovirasto
+8.1.2027
+
+Ilmoitus osoitteenmuutoksesta
+
+Olemme rekisteröineet muuttoilmoituksesi. Uusi kotikuntasi on Espoo 1.1.2027 alkaen. Tämä kirje on lähetetty sinulle tiedoksi. Sinun ei tarvitse tehdä mitään.
+### H14 | sender=landlord | type=notice | key_date= | amount=765.00 | actions= | outcome=
+Esimerkki Asunnot Oy
+Vuokranantaja
+15.1.2027
+
+Ilmoitus vuokrankorotuksesta
+
+Vuokrasi nousee vuokrasopimuksen ehdon mukaisesti. Uusi vuokra on 765,00 euroa kuukaudessa 1.3.2027 alkaen. Vuokran maksupäivä ja tilinumero pysyvät ennallaan. Jos sinulla on kysyttävää, asiakaspalvelumme auttaa arkisin.
+### H15 | sender=landlord | type=notice | key_date= | amount= | actions= | outcome=
+Isännöinti Malli Oy
+Tiedote asukkaille
+11.1.2027
+
+Vesikatko
+
+Talon vedenjakelu keskeytetään putkikorjauksen vuoksi torstaina 14.1.2027 klo 9-14. Varaa juomavettä etukäteen. Pahoittelemme häiriötä.
+### H16 | sender=vero | type=notice | key_date=2027-04-27 | amount= | actions=check_details | outcome=
+Verohallinto
+15.3.2027
+
+Esitäytetty veroilmoitus
+
+Tarkista esitäytetyn veroilmoituksen tiedot. Jos tiedoissa on korjattavaa, tee korjaukset OmaVerossa viimeistään 27.4.2027. Jos kaikki tiedot ovat oikein, sinun ei tarvitse palauttaa mitään.
+### H17 | sender=company | type=info_request | key_date=2027-01-28 | amount= | actions=send_documents | outcome=
+Mallityöttömyyskassa
+14.1.2027
+
+Pyydämme lisätietoja hakemukseesi
+
+Emme voi vielä käsitellä päivärahahakemustasi. Lähetä meille palkkatodistus ja työtodistus kahden viikon kuluessa tämän kirjeen päivämäärästä. Hakemuksen käsittely keskeytyy, kunnes olemme saaneet puuttuvat asiakirjat.
+### H18 | sender=migri | type=info_request | key_date=2027-02-05 | amount= | actions=send_documents | outcome=
+Maahanmuuttovirasto
+18.1.2027
+
+Kuuleminen
+
+Harkitsemme oleskelulupasi peruuttamista, koska työsuhteesi on päättynyt. Varaamme sinulle tilaisuuden tulla kuulluksi. Kirjallinen selvitys on annettava 5.2.2027 klo 16.15 mennessä. Asia voidaan ratkaista, vaikka selvitystä ei anneta.
+### H19 | sender=kela | type=decision | key_date=2027-02-15 | amount=312.45 | actions=appeal_optional | outcome=positive
+Kela
+Päätös yleisestä asumistuesta
+7.1.2027
+
+Saat yleistä asumistukea 312,45 euroa kuukaudessa 1.1.2027 alkaen. Tuki maksetaan tilillesi kuukauden ensimmäisenä arkipäivänä. Ilmoita Kelaan, jos tulosi tai asumismenosi muuttuvat. Jos et hyväksy päätöstä, voit valittaa siitä 37 päivän kuluessa päätöksen postituspäivästä.
+### H20 | sender=unknown | type=decision | key_date=2027-02-22 | amount= | actions=appeal_optional | outcome=negative
+Lupavirasto Malli
+Päätös
+Lähetetty sähköisesti 18.1.2027
+
+Hakemuksenne on hylätty. Päätöksestä voi valittaa hallinto-oikeuteen 30 päivän kuluessa tiedoksisaannista. Sähköisesti lähetetyn päätöksen katsotaan tulleen vastaanottajan tietoon kolmantena päivänä viestin lähettämisestä.
+### H21 | sender=company | type=notice | key_date= | amount= | actions= | outcome=
+Kuntosali Malli Oy
+4.1.2027
+
+Uuden vuoden tarjous
+
+Liity jäseneksi tammikuussa ja saat ensimmäisen kuukauden puoleen hintaan. Tarjous on voimassa 31.1.2027 asti. Tervetuloa tutustumaan!

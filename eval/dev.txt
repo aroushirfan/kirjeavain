@@ -1,0 +1,74 @@
+### D01 | sender=kela | type=info_request | key_date=2027-01-15 | amount= | actions=send_documents | outcome=
+Kela
+30.12.2026
+
+Pyydämme sinulta lisätietoja toimeentulotukihakemukseesi. Toimita tiliotteet kahden viime kuukauden ajalta viimeistään 15.1.2027. Voimme hylätä hakemuksesi, jos et toimita pyydettyjä tietoja.
+### D02 | sender=kela | type=decision | key_date=2027-02-19 | amount=268.23 | actions=appeal_optional | outcome=positive
+Kela
+Päätös
+13.1.2027
+
+Kela on myöntänyt sinulle opintorahaa 268,23 euroa kuukaudessa. Voit hakea muutosta päätökseen 37 päivän kuluessa päätöksen postituspäivästä.
+### D03 | sender=migri | type=info_request | key_date=2027-01-25 | amount= | actions=send_documents | outcome=
+Maahanmuuttovirasto
+4.1.2027
+
+Lisäselvityspyyntö
+
+Lähetä kopio passistasi ja todistus sairausvakuutuksesta 21 päivän kuluessa tämän kirjeen päiväyksestä. Asia voidaan ratkaista ilman selvitystä.
+### D04 | sender=migri | type=decision | key_date=2027-02-10 | amount= | actions=appeal_optional | outcome=negative
+Maahanmuuttovirasto
+Päätös 4.1.2027
+
+Hakemuksesi on hylätty. Voit valittaa päätöksestä hallinto-oikeuteen 30 päivän kuluessa siitä, kun olet saanut päätöksen tiedoksi.
+### D05 | sender=vero | type=invoice | key_date=2027-02-12 | amount=120.00 | actions=pay | outcome=
+Verohallinto
+12.1.2027
+
+Ennakkovero
+
+Maksa ennakkovero 120,00 euroa viimeistään 12.2.2027. Viitenumero on 1111 22223.
+### D06 | sender=health | type=appointment | key_date=2027-01-26 | amount= | actions=attend | outcome=
+Helsingin kaupunki
+Terveysasema
+5.1.2027
+
+Ajanvaraus
+
+Sinulla on aika hoitajan vastaanotolle tiistaina 26.1.2027 klo 13.30. Peru aika hyvissä ajoin, jos et pääse paikalle. Ota mukaan Kela-kortti.
+### D07 | sender=company | type=invoice | key_date=2027-01-22 | amount=34.90 | actions=pay | outcome=
+Malli Sähkö Oy
+Lasku 8.1.2027
+Eräpäivä: 22.1.2027
+Maksettava yhteensä 34,90 €
+Viite 5555 66667
+### D08 | sender=company | type=reminder | key_date=2027-01-19 | amount=54.00 | actions=pay | outcome=
+Malli Kirjakauppa Oy
+Muistutus
+12.1.2027
+
+Laskusi 1.12.2026 on vielä maksamatta. Maksa 54,00 euroa viimeistään 19.1.2027, jotta vältät perintäkulut.
+### D09 | sender=city | type=decision | key_date=2027-01-26 | amount= | actions=appeal_optional | outcome=negative
+Helsingin kaupunki
+Päätös
+5.1.2027
+
+Hakemustasi ei voida hyväksyä. Voit tehdä oikaisuvaatimuksen 14 päivän kuluessa päätöksen tiedoksisaannista.
+### D10 | sender=employment | type=appointment | key_date=2027-01-13 | amount= | actions=attend | outcome=
+Helsingin työllisyyspalvelut
+4.1.2027
+
+Kutsu työnhakukeskusteluun
+
+Tapaaminen on keskiviikkona 13.1.2027 klo 14.00 toimistollamme. Tapaamiseen osallistuminen on pakollista. Ota yhteyttä, jos olet estynyt.
+### D11 | sender=dvv | type=notice | key_date= | amount= | actions= | outcome=
+Digi- ja väestötietovirasto
+5.1.2027
+
+Tiedoksi: henkilötietosi on tallennettu väestötietojärjestelmään 4.1.2027. Kirje ei vaadi toimenpiteitä.
+### D12 | sender=landlord | type=notice | key_date= | amount= | actions= | outcome=
+Isännöinti Esimerkki Oy
+Tiedote
+7.1.2027
+
+Porraskäytävä maalataan 18.1.2027-22.1.2027. Työ aiheuttaa hajuhaittoja. Kiitos kärsivällisyydestä.
