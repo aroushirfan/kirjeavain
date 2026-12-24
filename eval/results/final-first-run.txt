@@ -1,0 +1,25 @@
+  Z02 type: expected 'info_request', got 'notice'
+  Z02 actions: expected 'send_documents', got ''
+  Z03 type: expected 'decision', got 'notice'
+  Z03 outcome: expected 'positive', got ''
+  Z04 type: expected 'appointment', got 'notice'
+  Z04 key_date: expected '2027-03-02', got ''
+  Z04 actions: expected 'attend', got ''
+  Z05 type: expected 'invoice', got 'notice'
+  Z05 key_date: expected '2027-02-15', got ''
+  Z05 actions: expected 'pay', got ''
+  Z06 actions: expected 'pay', got ''
+  Z08 actions: expected 'appeal_optional', got ''
+  Z09 type: expected 'appointment', got 'notice'
+  Z09 key_date: expected '2027-02-04', got ''
+  Z09 actions: expected 'attend', got ''
+  Z11 outcome: expected 'positive', got ''
+
+final: 12 letters, 4 fully right
+  sender    12/12  100%  (95% CI 76% to 100%)
+  type      7/12  58%  (95% CI 32% to 81%)
+  key_date  9/12  75%  (95% CI 47% to 91%)
+  amount    12/12  100%  (95% CI 76% to 100%)
+  actions   6/12  50%  (95% CI 25% to 75%)
+  outcome   10/12  83%  (95% CI 55% to 95%)
+  confident but wrong dates: 0, missed dates: 3 (of those, not flagged to the reader: 0)

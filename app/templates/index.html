@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirjeavain</title><link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div><h1>Kirjeavain</h1><p>Paste a Finnish official letter. See what it wants, by when, and which sentence says so.</p></div>
+  <div class="lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">English</button><button data-lang="ur" aria-pressed="false" lang="ur">اردو</button></div>
+</header>
+<p class="notice">Information, not legal advice. It can be wrong, so check the marked sentence and ask the sender when it matters. Your letter is not saved.</p>
+<main>
+  <section aria-labelledby="h-letter">
+    <h2 id="h-letter">The letter</h2>
+    <div class="samples"><span>Made-up examples</span>{% for s in samples %}<button type="button" data-sample="{{ loop.index0 }}">{{ s.name }}</button>{% endfor %}</div>
+    <textarea id="text" rows="12" maxlength="20000" lang="fi" aria-label="Letter text" placeholder="Paste the Finnish text here"></textarea>
+    <div class="row">
+      <label>PDF with text <input type="file" id="pdf" accept="application/pdf"></label>
+      <label>Letter date <input type="date" id="sent"></label>
+      <label>It came by <select id="delivery"><option value="">not sure (post)</option><option value="post">post</option><option value="electronic">online message</option></select></label>
+      {% if model %}<label class="check"><input type="checkbox" id="model"> Let {{ model.name }} point at a sentence if the rules find no date ({{ "runs on this computer" if model.local else "sends the text to an outside service" }})</label>{% endif %}
+      <button id="go" class="main">Explain it</button>
+    </div>
+    <p id="error" role="alert"></p>
+    <div id="marked" lang="fi" hidden></div>
+    <p id="coverage"></p>
+  </section>
+  <section aria-labelledby="h-out" aria-live="polite">
+    <h2 id="h-out">What it says</h2>
+    <div id="cards"><p class="empty">Choose an example or paste a letter.</p></div>
+  </section>
+</main>
+<script type="application/json" id="samples">{{ samples | tojson }}</script>
+<script src="/static/app.js" defer></script>
+</body>
+</html>

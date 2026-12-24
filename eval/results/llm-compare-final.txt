@@ -1,0 +1,16 @@
+model: Qwen3.5-0.8B-Q4_K_M | set: final
+Z01  gold=2027-02-01  rules=2027-02-01  alone=2027-01-18  both=2027-02-01
+Z02  gold=2027-02-08  rules=2027-02-08  alone=2027-01-18  both=2027-02-08
+Z03  gold=-           rules=-           alone=2027-08-03  both=-
+Z04  gold=2027-03-02  rules=-           alone=2027-03-02  both=-
+Z05  gold=2027-02-15  rules=-           alone=2027-02-15  both=-
+Z06  gold=2027-02-05  rules=2027-02-05  alone=2027-02-26  both=2027-02-05
+Z07  gold=2027-02-15  rules=2027-02-15  alone=2027-01-25  both=2027-02-15
+Z08  gold=2027-02-26  rules=2027-02-26  alone=2027-01-20  both=2027-02-26
+Z09  gold=2027-02-04  rules=-           alone=2027-02-04  both=-
+Z10  gold=-           rules=-           alone=2027-02-09  both=-
+Z11  gold=2027-02-26  rules=2027-02-26  alone=2027-01-01  both=2027-02-26
+Z12  gold=2027-02-03  rules=2027-02-03  alone=2027-01-20  both=2027-02-03
+rules             right 9, confident but wrong 0, missed 3
+model alone       right 3, confident but wrong 9, missed 0
+rules + pointing  right 9, confident but wrong 0, missed 3
