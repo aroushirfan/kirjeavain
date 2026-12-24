@@ -1,0 +1,45 @@
+
+dev: 12 letters, 12 fully right
+  sender    12/12  100%  (95% CI 76% to 100%)
+  type      12/12  100%  (95% CI 76% to 100%)
+  key_date  12/12  100%  (95% CI 76% to 100%)
+  amount    12/12  100%  (95% CI 76% to 100%)
+  actions   12/12  100%  (95% CI 76% to 100%)
+  outcome   12/12  100%  (95% CI 76% to 100%)
+  confident but wrong dates: 0, missed dates: 0 (of those, not flagged to the reader: 0)
+
+heldout: 21 letters, 21 fully right
+  sender    21/21  100%  (95% CI 85% to 100%)
+  type      21/21  100%  (95% CI 85% to 100%)
+  key_date  21/21  100%  (95% CI 85% to 100%)
+  amount    21/21  100%  (95% CI 85% to 100%)
+  actions   21/21  100%  (95% CI 85% to 100%)
+  outcome   21/21  100%  (95% CI 85% to 100%)
+  confident but wrong dates: 0, missed dates: 0 (of those, not flagged to the reader: 0)
+
+stress: 12 letters, 12 fully right
+  sender    12/12  100%  (95% CI 76% to 100%)
+  type      12/12  100%  (95% CI 76% to 100%)
+  key_date  12/12  100%  (95% CI 76% to 100%)
+  amount    12/12  100%  (95% CI 76% to 100%)
+  actions   12/12  100%  (95% CI 76% to 100%)
+  outcome   12/12  100%  (95% CI 76% to 100%)
+  confident but wrong dates: 0, missed dates: 0 (of those, not flagged to the reader: 0)
+
+fresh: 14 letters, 11 fully right
+  sender    14/14  100%  (95% CI 78% to 100%)
+  type      12/14  86%  (95% CI 60% to 96%)
+  key_date  14/14  100%  (95% CI 78% to 100%)
+  amount    14/14  100%  (95% CI 78% to 100%)
+  actions   14/14  100%  (95% CI 78% to 100%)
+  outcome   12/14  86%  (95% CI 60% to 96%)
+  confident but wrong dates: 0, missed dates: 0 (of those, not flagged to the reader: 0)
+
+final: 12 letters, 4 fully right
+  sender    12/12  100%  (95% CI 76% to 100%)
+  type      7/12  58%  (95% CI 32% to 81%)
+  key_date  9/12  75%  (95% CI 47% to 91%)
+  amount    12/12  100%  (95% CI 76% to 100%)
+  actions   6/12  50%  (95% CI 25% to 75%)
+  outcome   10/12  83%  (95% CI 55% to 95%)
+  confident but wrong dates: 0, missed dates: 3 (of those, not flagged to the reader: 0)
