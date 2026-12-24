@@ -9,7 +9,7 @@ import re
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 
-from .dates import Computed, compute, find_dates
+from .dates import MONTHS, Computed, add_period, compute, find_dates
 
 I = re.I
 NUMBER_WORDS = {"yhden": 1, "kahden": 2, "kolmen": 3, "neljän": 4, "viiden": 5, "kuuden": 6}
@@ -120,22 +120,23 @@ def _first(sentences: list[Sentence], pattern: str, exclude: str | None = None):
 
 
 # ---- small, named patterns -------------------------------------------------
-APPEAL = r"valitta(?:a|ma)|\bvalit(?:us|uksen)\b|valitusaika|hakea (?:siihen )?muutosta|muutosta .*hake|oikaisuvaatimu"
+APPEAL = r"oikaisupyyn|päätökseen oikaisua|valitta(?:a|ma)|\bvalit(?:us|uksen)\b|valitusaika|hakea (?:siihen )?muutosta|muutosta .*hake|oikaisuvaatimu"
 PARTIAL = r"osittain"
-NEGATIVE = r"hylätty|hylännyt|ei ole (?:myöntänyt|myönnetty|hyväksytty)|ei myönnetä|ei hyväksytä|ei voida hyväksyä|on kielteinen"
+NEGATIVE = r"hylätty|hylännyt|ei ole (?:myöntänyt|myönnetty|hyväksytty)|ei myönnetä|emme myönnä|ei hyväksytä|ei voida hyväksyä|on kielteinen"
 POSITIVE = r"\bon hyväksytty osittain|on myöntänyt|on myönnetty|\bsaat (?:yleistä |opinto|asumis|työttömyys|toimeentulo)|on hyväksytty|on myönteinen"
 NO_ACTION = r"ei (?:enää )?tarvitse (?:enää )?(?:tehdä|toimittaa|lähettää|maksaa)|ei vaadi toimenpiteitä|ei edellytä toimenpiteitä"
-SEND = (r"\btoimita\b|\bpalauta\b|\banna (?:kirjallinen )?selvitys|pyydämme (?:kirjallista )?(?:vastaus|selvitys)|\blähetä\b|on toimitettava|on lähetettävä|\btäydennä\b|täydentää hakemus|selvitys on annettava|"
+SEND = (r"\btoimita\b|liitteiden (?:tulee|pitää) olla|(?:odotamme|tarvitsemme) sinulta|\btäytä\b|\bvastaa\b(?! puheluun)|\bpalauta\b|\banna (?:kirjallinen )?selvitys|pyydämme (?:kirjallista )?(?:vastaus|selvitys)|\blähetä\b|on toimitettava|on lähetettävä|\btäydennä\b|täydentää hakemus|selvitys on annettava|"
         r"pyydämme sinua (?:toimittamaan|lähettämään)")
-PAY = r"\bmaksa\b|maksuaika\w* on|maksamatonta|on maksettava|maksettava yhteensä|pyydämme (?:sinua )?maksamaan|eräpäivä"
+PAY = r"\bmaksa\b|suorita maksu|maksettava viimeistään|maksuaika\w* on|maksamatonta|on maksettava|maksettava yhteensä|pyydämme (?:sinua )?maksamaan|eräpäivä"
 CHECK = r"\btarkista\b.*(?:tiedot|ilmoituk)|tee korjaukset"
-APPOINT = r"uusi aikasi on|sinu(?:lle|lla) on (?:varattu )?aika\b|vastaanotolle|haastattelu järjestetään|tapaaminen on"
+MOVE_OUT = r"asun(?:to|non|nosta).*(?:tyhj|luovut|muut)|muutettava pois"
+APPOINT = r"tunnistautumassa viimeistään|tarkastuksesi on|vastaanottoaikasi on|tapaamisesi on|uusi aikasi on|sinu(?:lle|lla) on (?:varattu )?aika\b|vastaanotolle|haastattelu järjestetään|tapaaminen on"
 PAST = r"pyysimme|alkuperäi|on peruttu|ei enää tarvitse|erääntyi|ei tarvitse enää"
 TIME_LIMIT = (r"viimeistään|mennessä|määräai|kuluessa|saakka|valitusaika|vastausaika|maksuaika|palautusaika|eräpäivä|"
-              r"\bennen\b.*\d|välittömästi|viipymättä")
-NOT_READER = r"käsittelemme|käsitellään|toimitetaan sinulle|kuluttua|olet jo maksanut|erääntyi"
+              r"\bennen\b.*\d|\bheti\b|välittömästi|viipymättä")
+NOT_READER = r"saat (?:päätöksen|vastauksen)|lähetämme|ilmoitamme|käsittelemme|käsitellään|toimitetaan sinulle|kuluttua|olet jo maksanut|erääntyi"
 PERIOD = re.compile(
-    r"(?P<n>\d+|" + "|".join(NUMBER_WORDS) + r")\)?\s+(?P<u>päivän|päivää|vuorokauden|vuorokautta|vrk:?n?|viikon|viikkoa|kuukauden|kuukautta)\b"
+    r"(?:(?P<n>\d+|" + "|".join(NUMBER_WORDS) + r")\)?\s+|\b(?=viikon|kuukauden))(?P<u>päivän|päivää|vuorokauden|vuorokautta|vrk:?n?|viikon|viikkoa|kuukauden|kuukautta)\b"
     r"(?P<rest>\s+(?:kuluessa|sisällä|aikana|päätöksen|tämän|tiedoksi))", I)
 DOCS = {
     "rental_contract": r"vuokrasopimu", "payslip": r"palkkalaskelm", "bank_statement": r"tiliot(?:e|teet|teen)",
@@ -181,11 +182,17 @@ def _sent_date(sentences):
 
 def _deadline(s: Sentence, r: Reading, sent: date | None) -> Finding | None:
     """A deadline stated in this sentence, or None."""
-    if re.search(PAST, s.text, I):
+    if re.search(PAST + "|" + NOT_READER, s.text, I):
         return None
+    end = re.search(r"\b(" + "|".join(MONTHS) + r")n loppuun mennessä", s.text, I)
+    if end and sent:
+        month = MONTHS[end[1].lower()]
+        first = date(sent.year + (month < sent.month), month, 1)
+        last = add_period(first, 1, "month") - timedelta(1)
+        return Finding("key_date", last, (s.start, s.end), {"how": "stated", "safe": last, "year_guessed": True})
     for d in find_dates(s.text, sent):
         before, after = s.text[max(0, d.start - 30):d.start], s.text[d.end:d.end + 24]
-        if re.search(r"viimeistään\s*(?:\w+na\s*)?$|eräpäivä(?: on)?:?\s*$", before, I) or re.match(r"\s*(?:klo [\d.]+\s*)?mennessä", after, I):
+        if re.search(r"viimeistään:?\s*(?:\w+na\s*)?$|(?:eräpäivä|määräaika)(?: on)?:?\s*$", before, I) or re.match(r"\s*(?:klo [\d.]+\s*)?mennessä", after, I):
             return Finding("key_date", d.value, (s.start, s.end), {"how": "stated", "safe": d.value, "year_guessed": d.year_guessed})
         if re.search(r"\bennen\s*$", before, I):  # "before 22 January" means the 21st at the latest
             last = d.value - timedelta(1)
@@ -195,7 +202,9 @@ def _deadline(s: Sentence, r: Reading, sent: date | None) -> Finding | None:
     m = PERIOD.search(s.text)
     if not m or re.search(NOT_READER, s.text, I):
         return None
-    n = int(m["n"]) if m["n"].isdigit() else NUMBER_WORDS[m["n"].lower()]
+    if not m["n"] and re.search(r"(?:kymmene\w*|toista|seitsemän|kahdeksan|yhdeksän|muutaman|usean)\s*$", s.text[:m.start()], I):
+        return None  # a number word we do not know: better unread than wrong
+    n = 1 if not m["n"] else int(m["n"]) if m["n"].isdigit() else NUMBER_WORDS[m["n"].lower()]  # "viikon kuluessa" = one week
     u = m["u"].lower()
     unit = "week" if u.startswith("viikko") or u.startswith("viikon") else "month" if u.startswith("kuukau") else "day"
     if re.search(r"tiedoksi", s.text, I):
@@ -253,7 +262,7 @@ def read(text: str, sent_override: date | None = None, delivery: str | None = No
     # what the reader is asked to do
     no_action = _first(ss, NO_ACTION, r"^jos\b")
     for kind, pat, exc in [("pay", PAY, r"olet jo maksanut"), ("send_documents", SEND, r"et toimita|et täydennä|ei tarvitse|toimitetaan sinulle"),
-                           ("check_details", CHECK, None), ("attend", APPOINT, r"peru aika"), ("appeal_optional", APPEAL, None)]:
+                           ("check_details", CHECK, None), ("attend", APPOINT, r"^peru aika"), ("move_out", MOVE_OUT, None), ("appeal_optional", APPEAL, None)]:
         hit = _first(ss, pat, exc)
         if hit:
             r.actions.append(Finding(kind, kind, (hit[0].start, hit[0].end)))
@@ -281,10 +290,15 @@ def read(text: str, sent_override: date | None = None, delivery: str | None = No
         (unclear if d.value is None else optional if is_appeal else must).append(d)
     if "attend" in kinds:
         for s in ss:
-            if re.search(r"klo\s*\d", s.text, I) and not re.search(r"mennessä|" + PAST, s.text, I) and (f := find_dates(s.text)):
-                t = re.search(r"klo\s*([\d.:]+(?:\s*[-–]\s*[\d.:]+)?)", s.text, I)
+            if re.search(r"(?:klo|kello)\s*\d", s.text, I) and not re.search(r"mennessä|" + PAST, s.text, I) and (f := find_dates(s.text)):
+                t = re.search(r"(?:klo|kello)\s*([\d.:]+(?:\s*[-–]\s*[\d.:]+)?)", s.text, I)
                 must.append(Finding("key_date", f[0].value, (s.start, s.end),
                                     {"how": "stated", "safe": f[0].value, "purpose": "attend", "time": t[1].rstrip(".")}))
+                break
+    if "move_out" in kinds:
+        for s in ss:
+            if re.search(r"päättyy|" + MOVE_OUT, s.text, I) and (f := find_dates(s.text, sent)):
+                must.append(Finding("key_date", f[-1].value, (s.start, s.end), {"how": "stated", "safe": f[-1].value, "purpose": "act"}))
                 break
     if no_action:
         must = []
@@ -293,24 +307,29 @@ def read(text: str, sent_override: date | None = None, delivery: str | None = No
     if len({f.value for f in must}) > 1:
         r.warnings.append("several_dates")
 
-    # Safety net: a sentence that talks about a time limit we could not turn into a date is never passed over silently.
-    if not r.key_date or r.key_date.value is None:
-        for s in ss:
-            if re.search(TIME_LIMIT, s.text, I) and not re.search(PAST, s.text, I) and not no_action:
-                r.unread_dates.append(Finding("unread_date", None, (s.start, s.end)))
+    # Safety net. Any time limit or later date we did not explain is shown to the reader, never dropped silently.
+    used = {r.key_date.span} if r.key_date and r.key_date.value else set()
+    for s in ss:
+        if (s.start, s.end) in used:
+            continue
+        later = [d for d in find_dates(s.text, sent) if sent is None or d.value > sent]
+        limit = re.search(TIME_LIMIT, s.text, I) and not used and not no_action and not re.search(PAST, s.text, I)
+        if later or limit:
+            r.unread_dates.append(Finding("unread_date", later[0].value if later else None, (s.start, s.end)))
 
     r.letter_type = _letter_type(r, ss, {a.kind for a in r.actions})
     return r
 
 
 def _letter_type(r: Reading, ss: list[Sentence], kinds: set[str]) -> Finding:
-    reminder = _first(ss, r"maksumuistutus|^muistutus$")
+    reminder = _first(ss, r"maksumuistutus|^(?:\w+ )?muistutus$")
     if reminder:
         return Finding("type", "reminder", (reminder[0].start, reminder[0].end))
     for kind, name in [("attend", "appointment"), ("send_documents", "info_request"), ("pay", "invoice")]:
         a = next((a for a in r.actions if a.kind == kind), None)
-        if a and not r.outcome:
+        if a and not r.outcome and not (name == "invoice" and _first(ss[:6], r"^päätös\b")):
             return Finding("type", name, a.span)
-    if r.outcome:
-        return Finding("type", "decision", r.outcome.span)
+    title = _first(ss[:6], r"^(?:viranhaltija)?päätös\b")
+    if r.outcome or title:
+        return Finding("type", "decision", r.outcome.span if r.outcome else (title[0].start, title[0].end))
     return Finding("type", "notice", None)

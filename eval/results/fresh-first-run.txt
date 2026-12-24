@@ -1,0 +1,38 @@
+  F01 type: expected 'info_request', got 'notice'
+  F01 actions: expected 'send_documents', got ''
+  F02 type: expected 'info_request', got 'notice'
+  F02 actions: expected 'attend', got ''
+  F03 type: expected 'appointment', got 'notice'
+  F03 key_date: expected '2027-02-09', got ''
+  F03 actions: expected 'attend', got ''
+  F04 type: expected 'invoice', got 'notice'
+  F04 key_date: expected '2027-01-27', got ''
+  F04 actions: expected 'pay', got ''
+  F05 type: expected 'decision', got 'notice'
+  F05 outcome: expected 'negative', got ''
+  F06 type: expected 'info_request', got 'notice'
+  F06 key_date: expected '2027-01-22', got ''
+  F06 actions: expected 'send_documents', got ''
+  F07 key_date: expected '2027-02-12', got ''
+  F08 type: expected 'decision', got 'notice'
+  F08 actions: expected 'appeal_optional', got ''
+  F08 outcome: expected 'positive', got ''
+  F09 key_date: expected '2027-02-28', got ''
+  F09 actions: expected 'move_out', got ''
+  F10 type: expected 'info_request', got 'notice'
+  F10 key_date: expected '2027-01-31', got ''
+  F10 actions: expected 'send_documents', got ''
+  F11 type: expected 'reminder', got 'notice'
+  F11 actions: expected 'pay', got ''
+  F12 type: expected 'decision', got 'notice'
+  F12 outcome: expected 'positive', got ''
+  F14 key_date: expected '', got '2027-04-18'
+
+fresh: 14 letters, 1 fully right
+  sender    14/14  100%  (95% CI 78% to 100%)
+  type      4/14  29%  (95% CI 12% to 55%)
+  key_date  7/14  50%  (95% CI 27% to 73%)
+  amount    14/14  100%  (95% CI 78% to 100%)
+  actions   5/14  36%  (95% CI 16% to 61%)
+  outcome   11/14  79%  (95% CI 52% to 92%)
+  confident but wrong dates: 1, missed dates: 6 (of those, not flagged to the reader: 2)

@@ -63,7 +63,7 @@ def score(name: str, verbose: bool = False) -> dict:
 
 
 if __name__ == "__main__":
-    names = [a for a in sys.argv[1:] if not a.startswith("-")] or ["dev", "heldout", "stress", "fresh"]
+    names = [a for a in sys.argv[1:] if not a.startswith("-")] or ["dev", "heldout", "stress", "fresh", "final"]
     for name in names:
         s = score(name, "-v" in sys.argv)
         print(f"\n{name}: {s['n']} letters, {s['perfect']} fully right")

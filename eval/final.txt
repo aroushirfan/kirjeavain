@@ -1,0 +1,69 @@
+### Z01 | sender=kela | type=info_request | key_date=2027-02-01 | amount= | actions=send_documents | outcome=
+Kela
+18.1.2027
+
+Kuntoutushakemuksesi käsittely vaatii lääkärinlausunnon. Pyydä lausunto hoitavalta lääkäriltä ja toimita se meille. Tarvitsemme lausunnon 1.2.2027 mennessä.
+### Z02 | sender=migri | type=info_request | key_date=2027-02-08 | amount= | actions=send_documents | outcome=
+Maahanmuuttovirasto
+18.1.2027
+
+Työnantajasi ei ole täyttänyt työsuhteen tietoja. Pyydä työnantajaasi täydentämään tiedot. Tiedot on annettava kolmen viikon kuluessa tämän kirjeen päiväyksestä.
+### Z03 | sender=vero | type=decision | key_date= | amount=132.75 | actions= | outcome=positive
+Verohallinto
+Verotuspäätös
+12.1.2027
+
+Saat veronpalautusta 132,75 euroa. Palautus maksetaan tilillesi 3.8.2027. Tarkista tilinumerosi OmaVerossa.
+### Z04 | sender=health | type=appointment | key_date=2027-03-02 | amount= | actions=attend | outcome=
+HUS
+Kuvantaminen
+25.1.2027
+
+Magneettikuvauksesi on tiistaina 2.3.2027 klo 7.45. Saavu paikalle 15 minuuttia ennen varattua aikaa. Älä syö kahteen tuntiin ennen tutkimusta.
+### Z05 | sender=health | type=invoice | key_date=2027-02-15 | amount=28.70 | actions=pay | outcome=
+Helsingin kaupunki
+Terveysasema
+Lasku 1.2.2027
+
+Käyntimaksu 28,70 €
+Maksun on oltava perillä 15.2.2027.
+### Z06 | sender=company | type=reminder | key_date=2027-02-05 | amount=112.00 | actions=pay | outcome=
+Esimerkki Sähköyhtiö Oy
+22.1.2027
+
+Maksumuistutus
+
+Laskusi on edelleen avoinna. Suorita 112,00 euroa tilillemme 5.2.2027 mennessä. Ellei maksua kuulu, sähkönjakelu voidaan katkaista.
+### Z07 | sender=city | type=decision | key_date=2027-02-15 | amount= | actions=appeal_optional | outcome=negative
+Vantaan kaupunki
+Päätös toimeentulotuesta
+25.1.2027
+
+Täydentävää toimeentulotukea ei myönnetä. Muutoksenhaku: oikaisuvaatimus on jätettävä kaupungille 14 päivän kuluessa tiedoksisaannista.
+### Z08 | sender=migri | type=decision | key_date=2027-02-26 | amount= | actions=appeal_optional | outcome=negative
+Maahanmuuttovirasto
+Päätös
+20.1.2027
+
+Sinulle ei myönnetä jatkolupaa. Sinun on poistuttava Suomesta 30 päivän kuluessa, kun päätös on lainvoimainen. Valitusoikeus: 30 päivää tiedoksisaannista.
+### Z09 | sender=employment | type=appointment | key_date=2027-02-04 | amount= | actions=attend | outcome=
+Vantaan ja Keravan työllisyysalue
+21.1.2027
+
+Kutsumme sinut kotoutumissuunnitelman laatimiseen. Tilaisuus pidetään torstaina 4.2.2027 klo 12.30 osoitteessa Esimerkkikatu 1. Tulkki on varattu.
+### Z10 | sender=landlord | type=notice | key_date= | amount= | actions= | outcome=
+Isännöinti Malli Oy
+25.1.2027
+
+Huoneistossasi tehdään ilmanvaihdon tarkastus 9.2.2027 klo 8-12. Sinun ei tarvitse olla kotona. Huoltoyhtiö käyttää yleisavainta.
+### Z11 | sender=kela | type=decision | key_date=2027-02-26 | amount=594.70 | actions=appeal_optional | outcome=positive
+Kela
+Päätös perustoimeentulotuesta
+20.1.2027
+
+Kela maksaa sinulle perustoimeentulotukea 594,70 euroa ajalta 1.1.2027-31.1.2027. Jos päätöksessä on mielestäsi virhe, tee oikaisuvaatimus 37 päivän kuluessa päätöksen postituksesta.
+### Z12 | sender=dvv | type=info_request | key_date=2027-02-03 | amount= | actions=send_documents | outcome=
+Digi- ja väestötietovirasto
+20.1.2027
+
+Henkilötunnuksen hakemuksesi on kesken. Meiltä puuttuu kopio passistasi. Lähetä kopio kahden viikon sisällä tämän kirjeen päiväyksestä.
